@@ -24,8 +24,6 @@
 #    include "process_unicode.h"
 #elif defined(UNICODEMAP_ENABLE)
 #    include "process_unicodemap.h"
-#elif defined(UCIS_ENABLE)
-#    include "process_ucis.h"
 #endif
 
 bool process_unicode_common(uint16_t keycode, keyrecord_t *record) {
@@ -71,8 +69,6 @@ bool process_unicode_common(uint16_t keycode, keyrecord_t *record) {
     return process_unicode(keycode, record);
 #elif defined(UNICODEMAP_ENABLE)
     return process_unicodemap(keycode, record);
-#elif defined(UCIS_ENABLE)
-    return process_ucis(keycode, record);
 #else
     return true;
 #endif

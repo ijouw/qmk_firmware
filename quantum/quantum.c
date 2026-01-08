@@ -85,6 +85,10 @@
 #    include "process_unicode_common.h"
 #endif
 
+#if defined(UCIS_ENABLE)
+#    include "process_ucis.h"
+#endif
+
 #ifdef LAYER_LOCK_ENABLE
 #    include "process_layer_lock.h"
 #endif
@@ -394,6 +398,9 @@ bool process_record_quantum(keyrecord_t *record) {
 #endif
 #ifdef TAP_DANCE_ENABLE
             process_tap_dance(keycode, record) &&
+#endif
+#if defined(UCIS_ENABLE)
+            process_ucis(keycode, record) &&
 #endif
 #ifdef LEADER_ENABLE
             process_leader(keycode, record) &&
